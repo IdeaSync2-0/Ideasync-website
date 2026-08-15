@@ -3,8 +3,8 @@ import { githubSync } from '../services/githubSync';
 
 export default function GitHubSettingsModal({ isOpen, onClose, onSave, onShowToast }) {
   const [token, setToken] = useState('');
-  const [owner, setOwner] = useState('Danvikas09');
-  const [repo, setRepo] = useState('Ideasync');
+  const [owner, setOwner] = useState('');
+  const [repo, setRepo] = useState('');
   const [path, setPath] = useState('ideas.json');
   const [branch, setBranch] = useState('main');
   const [isTesting, setIsTesting] = useState(false);
@@ -13,8 +13,8 @@ export default function GitHubSettingsModal({ isOpen, onClose, onSave, onShowToa
     if (isOpen) {
       const cfg = githubSync.getConfig();
       setToken(cfg.token || '');
-      setOwner(cfg.owner || 'Danvikas09');
-      setRepo(cfg.repo || 'Ideasync');
+      setOwner(cfg.owner || '');
+      setRepo(cfg.repo || '');
       setPath(cfg.path || 'ideas.json');
       setBranch(cfg.branch || 'main');
     }
@@ -69,7 +69,7 @@ export default function GitHubSettingsModal({ isOpen, onClose, onSave, onShowToa
         <form id="github-form" onSubmit={handleSubmit}>
           <div className="modal-body">
             <p className="form-hint" style={{ background: 'var(--bg-input)', borderLeft: '3px solid var(--primary-color)', padding: '0.75rem', borderRadius: '6px', color: 'var(--text-main)' }}>
-              Target Repository: <strong>{owner}/{repo}</strong>
+              Target Repository: <strong>{(owner && repo) ? `${owner}/${repo}` : 'Not Configured'}</strong>
             </p>
 
             <div className="form-group">
@@ -93,6 +93,7 @@ export default function GitHubSettingsModal({ isOpen, onClose, onSave, onShowToa
                   type="text"
                   id="gh-owner"
                   className="form-input"
+                  placeholder="e.g. username or organization"
                   value={owner}
                   onChange={(e) => setOwner(e.target.value)}
                   required
@@ -104,6 +105,7 @@ export default function GitHubSettingsModal({ isOpen, onClose, onSave, onShowToa
                   type="text"
                   id="gh-repo"
                   className="form-input"
+                  placeholder="e.g. my-planner-repo"
                   value={repo}
                   onChange={(e) => setRepo(e.target.value)}
                   required

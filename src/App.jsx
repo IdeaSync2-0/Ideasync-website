@@ -40,6 +40,17 @@ export default function App() {
       }
     };
 
+    // Clean up legacy unauthenticated default config
+    const ghRaw = localStorage.getItem('ideasync_gh_config');
+    if (ghRaw) {
+      try {
+        const ghParsed = JSON.parse(ghRaw);
+        if ((ghParsed.owner === 'Danvikas09' || ghParsed.repo === 'Ideasync') && !ghParsed.token) {
+          localStorage.removeItem('ideasync_gh_config');
+        }
+      } catch (e) {}
+    }
+
     // Theme load
     const savedTheme = localStorage.getItem('ideasync_theme') || 'light-grey';
     setTheme(savedTheme);

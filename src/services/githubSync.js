@@ -16,19 +16,23 @@ class GitHubSyncService {
     if (!raw) {
       return {
         token: '',
-        owner: 'Danvikas09',
-        repo: 'Ideasync',
+        owner: '',
+        repo: '',
         path: 'ideas.json',
         branch: 'main'
       };
     }
     try {
       const parsed = JSON.parse(raw);
-      if (!parsed.owner) parsed.owner = 'Danvikas09';
-      if (!parsed.repo) parsed.repo = 'Ideasync';
-      return parsed;
+      return {
+        token: parsed.token || '',
+        owner: parsed.owner || '',
+        repo: parsed.repo || '',
+        path: parsed.path || 'ideas.json',
+        branch: parsed.branch || 'main'
+      };
     } catch (e) {
-      return { token: '', owner: 'Danvikas09', repo: 'Ideasync', path: 'ideas.json', branch: 'main' };
+      return { token: '', owner: '', repo: '', path: 'ideas.json', branch: 'main' };
     }
   }
 
@@ -38,8 +42,8 @@ class GitHubSyncService {
   saveConfig(config) {
     const cleanConfig = {
       token: (config.token || '').trim(),
-      owner: (config.owner || 'Danvikas09').trim(),
-      repo: (config.repo || 'Ideasync').trim(),
+      owner: (config.owner || '').trim(),
+      repo: (config.repo || '').trim(),
       path: (config.path || 'ideas.json').trim().replace(/^\//, ''),
       branch: (config.branch || 'main').trim()
     };
