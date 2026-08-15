@@ -2,7 +2,6 @@
  * GitHub Repository Storage Sync Module
  * Handles direct REST API operations to read/write files from/to a GitHub repository.
  */
-
 class GitHubSyncService {
   constructor() {
     this.STORAGE_KEY = 'ideasync_gh_config';
@@ -199,6 +198,42 @@ class GitHubSyncService {
       data: parsedData
     };
   }
+  /**
+   * Upload an image file to the 'image/' folder of the repository
+   * @param {string} filename - name of the file (e.g. "image_12345.jpg")
+   * @param {string} base64Data - raw base64 data string (excluding the "data:image/jpeg;base64," prefix)
+   * @returns {string} raw GitHub usercontent URL of the uploaded image
+   */
+  async pushImageFile(filename, base64Data) {
+    const cfg = this.getConfig();
+    const path = `image/${filename}`;
+    const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`;
+    const existingSha = await this.getFileSha(path);
+
+    const bodyObj = {
+      message: `Upload image ${filename} via IdeaSync`,
+      content: base64Data,
+      branch: cfg.branch
+    };
+    if (existingSha) bodyObj.sha = existingSha;
+
+    const response = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `Bearer ${cfg.token}`,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(bodyObj)
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err.message || `Failed to upload image ${filename}`);
+    }
+
+    return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/image/${filename}`;
+  }
 
   /**
    * Push ideas JSON file to GitHub Repository
@@ -220,4 +255,4 @@ class GitHubSyncService {
   }
 }
 
-window.githubSync = new GitHubSyncService();
+export const githubSync = new GitHubSyncService();

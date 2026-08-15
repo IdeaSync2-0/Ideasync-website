@@ -13,15 +13,23 @@ import urllib.error
 
 REPO_OWNER = "Danvikas09"
 REPO_NAME = "Ideasync"
-BRANCH = "main"
+BRANCH = "master"
 
 FILES_TO_PUSH = [
     "index.html",
-    "css/style.css",
-    "js/github-sync.js",
-    "js/app.js",
-    "js/ui.js",
-    "README.md"
+    "src/index.css",
+    "src/main.jsx",
+    "src/App.jsx",
+    "src/services/githubSync.js",
+    "src/components/EditIdeaModal.jsx",
+    "src/components/GitHubSettingsModal.jsx",
+    "src/components/SchedulePlanView.jsx",
+    "vite.config.js",
+    "package.json",
+    "package-lock.json",
+    "README.md",
+    ".gitignore",
+    "push_to_github.py"
 ]
 
 def get_file_sha(filepath, token):
