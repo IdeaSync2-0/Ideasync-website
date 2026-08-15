@@ -25,6 +25,7 @@ FILES_TO_PUSH = [
     "src/components/GitHubSettingsModal.jsx",
     "src/components/SchedulePlanView.jsx",
     "vite.config.js",
+    "vercel.json",
     "package.json",
     "package-lock.json",
     "README.md",
