@@ -8,24 +8,7 @@ const DEFAULT_DATA = {
   appName: "IdeaSync",
   version: "1.0",
   lastSynced: new Date().toISOString(),
-  ideas: [
-    {
-      id: "f2a91d45",
-      title: "AI Crime Detection",
-      description: "Detect suspicious human movement using AI and immediately notify the nearest police station.",
-      status: "In Progress",
-      createdAt: "2026-08-06T10:30:00Z",
-      updatedAt: "2026-08-06T11:15:00Z"
-    },
-    {
-      id: "a83c72ef",
-      title: "Expense Tracker",
-      description: "Create a mobile application that scans bills and tracks expenses automatically.",
-      status: "New",
-      createdAt: "2026-08-05T16:45:00Z",
-      updatedAt: "2026-08-05T16:45:00Z"
-    }
-  ]
+  ideas: []
 };
 
 export default function App() {
@@ -65,15 +48,16 @@ export default function App() {
     const raw = localStorage.getItem('ideasync_local_data');
     if (!raw) {
       localStorage.setItem('ideasync_local_data', JSON.stringify(DEFAULT_DATA));
-      setIdeas(DEFAULT_DATA.ideas);
+      setIdeas([]);
       setLastSynced(DEFAULT_DATA.lastSynced);
     } else {
       try {
         const parsed = JSON.parse(raw);
-        setIdeas(parsed.ideas || []);
+        const cleanIdeas = (parsed.ideas || []).filter(item => item.id !== "f2a91d45" && item.id !== "a83c72ef");
+        setIdeas(cleanIdeas);
         setLastSynced(parsed.lastSynced || '');
       } catch (e) {
-        setIdeas(DEFAULT_DATA.ideas);
+        setIdeas([]);
         setLastSynced(DEFAULT_DATA.lastSynced);
       }
     }
